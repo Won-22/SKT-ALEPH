@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>전원 포트폴리오</title>
+<meta name="description" content="막혀도 방법을 찾는 전원의 자기소개서와 강점, 그 증거가 되는 산출물" />
+<meta name="color-scheme" content="light dark" />
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+/* 규칙: 버튼은 알약(999px), 이미지는 8px, 그 밖에는 모서리를 쓰지 않는다. 구분은 얇은 선으로 한다. */
+:root{
+  --bg:#FBFBFB; --ink:#111214; --soft:#565B66; --line:#E0E2E7; --accent:#B93A0B;
+  --maxw:720px; --e:cubic-bezier(.16,1,.3,1);
+  font-family:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-synthesis:none;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1013; --ink:#ECEDF0; --soft:#9DA3AF; --line:#262930; --accent:#FF9A70; }
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:24px; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+body{ margin:0; background:var(--bg); color:var(--ink); font-size:1.125rem; line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+h1,h2,h3,p,ul{ margin:0; padding:0; }
+ul{ list-style:none; }
+h1,h2,h3{ font-weight:700; letter-spacing:-.02em; }
+::selection{ background:color-mix(in srgb, var(--accent) 28%, transparent); }
+img{ display:block; max-width:100%; height:auto; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.wrap{ width:min(var(--maxw), 100% - 40px); margin-inline:auto; }
+
+a{ color:inherit; text-decoration:none; background:linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat; transition:background-size .35s var(--e), color .2s; padding-block:.35em; }
+a:hover{ background-size:100% 1.5px; color:var(--accent); }
+.skip{ position:absolute; left:20px; top:-60px; background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:999px; z-index:5; }
+.skip:focus{ top:12px; }
+
+header.top{ border-bottom:1px solid var(--line); }
+header.top .wrap{ display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:16px; }
+.brand{ font-weight:700; font-size:1.1rem; }
+header.top nav{ display:flex; gap:20px; font-size:1rem; color:var(--soft); }
+header.top nav a, .ext{ display:inline-flex; align-items:center; min-height:44px; padding-block:0; }
+@media (max-width:480px){ header.top nav a:last-child{ display:none; } header.top nav{ gap:16px; } }
+
+.hero{ padding:96px 0 72px; }
+h1{ font-size:clamp(2.2rem, 7vw, 3.75rem); line-height:1.2; letter-spacing:-.04em; }
+.hero p{ margin-top:24px; color:var(--soft); max-width:40ch; text-wrap:balance; }
+.btn{ display:inline-flex; align-items:center; min-height:48px; margin-top:32px; padding:0 28px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:700; font-size:1rem; transition:transform .25s var(--e), opacity .2s; background-image:none; }
+.btn:hover{ transform:translateY(-2px); color:var(--bg); opacity:.88; }
+.btn:active{ transform:translateY(1px) scale(.98); }
+.w{ display:inline-block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; vertical-align:top; }
+.w > span{ display:inline-block; }
+
+section{ padding:72px 0 0; }
+h2{ font-size:1.75rem; line-height:1.3; }
+.note{ margin-top:8px; color:var(--soft); font-size:1rem; }
+
+.blk{ margin-top:40px; padding-top:28px; border-top:1px solid var(--line); }
+.blk h3{ font-size:1.2rem; }
+.blk .sub{ margin-left:8px; font-size:.95rem; font-weight:400; color:var(--soft); letter-spacing:0; }
+.blk p{ margin-top:10px; text-wrap:pretty; }
+
+.str{ margin-top:48px; }
+.str > h3{ font-size:1.4rem; }
+.evs{ margin-top:12px; }
+.ev{ display:grid; grid-template-columns:200px 1fr; gap:24px; padding:24px 0; border-top:1px solid var(--line); align-items:start; }
+.shot{ border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:16/10; background:var(--line); }
+.shot img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+.shot.none{ display:grid; place-items:center; padding:12px; text-align:center; color:var(--soft); font-size:.9rem; background:transparent; border-style:dashed; }
+.ev-top{ line-height:1.5; }
+.tag{ font-size:.9rem; font-weight:700; color:var(--soft); }
+.tag.main{ color:var(--accent); }
+.why{ margin-top:6px; font-size:1rem; line-height:1.75; }
+.why-l{ font-weight:700; color:var(--soft); margin-right:8px; font-size:.9rem; }
+.act{ margin-top:6px; font-size:1rem; font-weight:700; }
+.nolink{ font-weight:400; color:var(--soft); }
+
+.list{ margin-top:16px; }
+.list li{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; min-height:56px; border-top:1px solid var(--line); font-size:1rem; }
+.list li:last-child{ border-bottom:1px solid var(--line); }
+.list .empty{ color:var(--soft); }
+
+.closing{ padding:112px 0 80px; }
+.closing .big{ font-size:clamp(1.9rem, 5.6vw, 3.1rem); line-height:1.3; font-weight:700; letter-spacing:-.04em; max-width:20ch; }
+.closing .top-link{ display:inline-block; margin-top:32px; font-size:1rem; font-weight:700; min-height:44px; }
+footer{ border-top:1px solid var(--line); padding:24px 0 48px; color:var(--soft); font-size:.95rem; }
+
+/* 움직임은 글이 써지듯 나타나는 것 하나뿐이다. 모션을 줄이는 설정이면 모두 꺼진다. */
+@media (prefers-reduced-motion: no-preference){
+  .hero .w > span, .closing .w > span{ transform:translateY(105%); }
+  .hero .w > span{ animation:rise .8s var(--e) forwards; animation-delay:calc(var(--i) * 90ms + 100ms); }
+  .hero p, .hero .btn{ opacity:0; animation:fade .6s ease-out forwards; animation-delay:.7s; }
+  @keyframes rise{ to{ transform:none; } }
+  @keyframes fade{ to{ opacity:1; } }
+  .js .rv{ opacity:0; transform:translateY(14px); transition:opacity .6s var(--e), transform .6s var(--e); }
+  .js .rv.in{ opacity:1; transform:none; }
+  .closing .w > span{ transition:transform .9s var(--e); transition-delay:calc(var(--i) * 90ms); }
+  .closing.in .w > span{ transform:none; }
+}
+@media (max-width:640px){
+  body{ font-size:1.0625rem; }
+  .hero{ padding:56px 0 48px; }
+  section{ padding-top:56px; }
+  .ev{ grid-template-columns:1fr; gap:14px; }
+  .shot{ max-width:320px; }
+  .closing{ padding:80px 0 64px; }
+}
+@media print{ header.top, .skip, .btn, .top-link{ display:none; } .rv{ opacity:1 !important; transform:none !important; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">전원</a>
+    <nav aria-label="주요 메뉴"><a href="#intro">자기소개서</a><a href="#strengths">강점과 증거</a><a href="#others">산출물</a><a href="#next">앞으로</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1><span class="w"><span style="--i:0">막혀도</span></span> <span class="w"><span style="--i:1">방법을</span></span> <span class="w"><span style="--i:2">찾는</span></span> <span class="w"><span style="--i:3">전원입니다.</span></span></h1>
+      <p>자기소개서와 강점, 그 증거가 되는 산출물을 모았습니다.</p>
+      <a class="btn" href="#intro">자기소개서 읽기</a>
+    </div>
+
+    <section id="intro" aria-labelledby="intro-h">
+      <h2 id="intro-h">자기소개서</h2>
+      <article class="blk rv">
+        <h3>고비 한 장면 <span class="sub">2018년</span></h3>
+        <p>2018년 밤, 저는 공원 벤치에 혼자 앉아 있었습니다. 대학에 합격했지만, 이 분야에서 손에 꼽히거나 크게 성공하기는 어려울 것 같다는 생각이 들어 대학 진학을 하지 않고 다른 길을 찾아보았습니다. 언젠가 가야 하는 군대를 가기로 마음먹었고, 기왕 가는 거 간부로 가서 세상을 넓게 보고 다양한 경험과 환경을 겪어 보자는 생각으로 부사관에 지원했습니다. 그때 해야 하는 것과 하고 싶은 것을 분명하게 나누고, 하고 싶은 것을 하기 위해 해야 하는 것을 먼저 했습니다.</p>
+      </article>
+      <article class="blk rv">
+        <h3>막혀도 포기하지 않고 이겨내기</h3>
+        <p>전역한 지금은 학원에서 파이썬과 네트워크 수업을 들으며 공부하고 있습니다. 파이썬은 처음에 어렵고 부담스러웠고, 9/29에는 "오늘 완패했다"라고 적었습니다. 그래도 멈추지 않고 이해하려고 노력했고, 10/2에는 "오늘 파이썬 이겼다"라고 적었습니다. 막혀도 방법을 찾아 문턱을 넘어서는 것이 저의 강점입니다.</p>
+      </article>
+      <article class="blk rv">
+        <h3>사람을 챙기고 배려하기</h3>
+        <p>아는 동생을 8시부터 기다렸다가 8시 40분에 퇴근시킨 적이 있고(9/30), 친구가 차를 두고 와서 아침부터 출근을 도와준 적이 있습니다(9/29). 이렇게 제가 조금 고생하더라도 주변이 편해진다면, 그것을 실천하는 것이 또 하나의 강점입니다.</p>
+      </article>
+      <article class="blk rv">
+        <h3>약속과 루틴 지키기</h3>
+        <p>저는 리추얼에 "아무리 늦어도 하루 루틴은 지켰다"라고 한 번 적었는데, 동료들은 9일에 걸쳐 제가 지각이나 결석 없이 루틴을 지킨다고 말해 주었습니다. 제가 쓴 것보다 남이 본 모습이 더 많았다는 점이 흥미로웠고, 약속과 루틴을 지키는 것이 세 번째 강점입니다.</p>
+      </article>
+      <article class="blk rv">
+        <h3>지금 하고 싶은 것</h3>
+        <p>지금 하고 싶은 것이 무엇이라고 자신 있게 말하지는 못합니다. 다만 미래를 위해 해야 하는 것은 분명하다고 생각해서, 다양한 지식과 변화하는 세상에 맞춰 가려고 계속 공부하고 있습니다.</p>
+      </article>
+    </section>
+
+    <section id="strengths" aria-labelledby="strengths-h">
+      <h2 id="strengths-h">강점과 증거</h2>
+      <p class="note">"이유"는 직접 쓴 말이고, "근거"는 기록에서 확인한 사실입니다.</p>
+
+      <article class="str" aria-labelledby="s1">
+        <h3 id="s1">막혀도 포기하지 않고 이겨내기</h3>
+        <ul class="evs">
+        <li class="ev rv">
+          <div class="shot"><img src="img/intro.jpg" alt="1번 소개 페이지 화면. 타인이 나를 보는 ReadMe.TXT" width="800" height="506" loading="lazy" decoding="async" /></div>
+          <div class="ev-body">
+            <p class="ev-top"><span class="tag main">대표</span> <strong>1번 소개 페이지</strong></p>
+            <p class="why"><span class="why-l">이유</span>다이어트를 강한 의지를 가지고 해냈고, 부사관 전역도 사회에 대한 두려움을 이겨내고 했다.</p>
+            <p class="act"><a class="ext" href="https://won-22.github.io/SKT-ALEPH/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></p>
+          </div>
+        </li>
+        <li class="ev rv">
+          <div class="shot"><img src="img/passkey.jpg" alt="8번 패스키 소개 페이지 화면. 공개 영역 소개" width="640" height="405" loading="lazy" decoding="async" /></div>
+          <div class="ev-body">
+            <p class="ev-top"><span class="tag">연결</span> <strong>8번 패스키 소개 페이지</strong></p>
+            <p class="why"><span class="why-l">근거</span>이 PC에서 Windows PIN을 만들 수 없어 막혔을 때, 포기하지 않고 아이폰 패스키로 방법을 바꿔 끝냈습니다.</p>
+            <p class="act"><a class="ext" href="https://pds-passkey.pds-diary.workers.dev/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></p>
+          </div>
+        </li>
+        </ul>
+      </article>
+
+      <article class="str" aria-labelledby="s2">
+        <h3 id="s2">사람을 챙기고 배려하기</h3>
+        <ul class="evs">
+        <li class="ev rv">
+          <div class="shot"><img src="img/intro.jpg" alt="1번 소개 페이지 화면. 타인이 나를 보는 ReadMe.TXT" width="800" height="506" loading="lazy" decoding="async" /></div>
+          <div class="ev-body">
+            <p class="ev-top"><span class="tag main">대표</span> <strong>1번 소개 페이지</strong></p>
+            <p class="why"><span class="why-l">이유</span>내용에 작성은 하지 않았지만, 전역하기 전에 내가 했던 업무는 나 혼자서만 하던 업무여서 아무도 할 줄 몰랐는데, 주말까지 나와서 인수인계를 꼼꼼히 해주었고, 사회로 나와있는 지금도 연락이오면 친절하게 알려준다.</p>
+            <p class="act"><a class="ext" href="https://won-22.github.io/SKT-ALEPH/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></p>
+          </div>
+        </li>
+        </ul>
+      </article>
+
+      <article class="str" aria-labelledby="s3">
+        <h3 id="s3">약속과 루틴 지키기</h3>
+        <ul class="evs">
+        <li class="ev rv">
+          <div class="shot"><img src="img/pds.jpg" alt="6번 PDS 일기 화면. 계획 세우기 양식" width="800" height="506" loading="lazy" decoding="async" /></div>
+          <div class="ev-body">
+            <p class="ev-top"><span class="tag main">대표</span> <strong>6번 PDS 일기</strong></p>
+            <p class="why"><span class="why-l">이유</span>어떤 목표를 달성하기 위해서 사소한 것부터 계획하고 지킨다. 이미 정한 계획을 갑작스럽게 취소하거나 하지 않고 무슨 일이 있던 반드시 끝낸다.</p>
+            <p class="act"><a class="ext" href="https://pds-diary.pds-diary.workers.dev/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></p>
+          </div>
+        </li>
+        <li class="ev rv">
+          <div class="shot none"><span>로그인이 필요한 화면입니다</span></div>
+          <div class="ev-body">
+            <p class="ev-top"><span class="tag">연결</span> <strong>7번 로그인 일기</strong></p>
+            <p class="why"><span class="why-l">근거</span>5일 관찰을 실제로 기록했습니다: 9/29, 9/30, 10/1, 10/2, 10/4.</p>
+            <p class="act"><span class="nolink">로그인이 필요한 페이지라 주소를 넣지 않았습니다.</span></p>
+          </div>
+        </li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="others" aria-labelledby="others-h">
+      <h2 id="others-h">어느 강점과도 직접 연결하지 않은 산출물</h2>
+      <p class="note">연결할 근거를 찾지 못해서 억지로 잇지 않고 따로 적었습니다.</p>
+      <ul class="list">
+        <li class="rv"><span>2번 레인 대시</span><a class="ext" href="https://won-22.github.io/SKT-ALEPH/game/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></li>
+        <li class="rv"><span>3번 짤·카드 스튜디오</span><a class="ext" href="https://won-22.github.io/SKT-ALEPH/studio/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></li>
+        <li class="rv"><span>4번 오늘의 진짜 정보판</span><a class="ext" href="https://won-22.github.io/SKT-ALEPH/board/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></li>
+        <li class="rv"><span>5번 인수인계 비교 보고서</span><a class="ext" href="https://won-22.github.io/SKT-ALEPH/handoff/" target="_blank" rel="noopener noreferrer">열어 보기<span aria-hidden="true"> ↗</span><span class="sr"> (새 창)</span></a></li>
+      </ul>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">앞으로 들어올 자리</h2>
+      <p class="note">지금은 비워 두었습니다.</p>
+      <ul class="list">
+        <li class="empty rv"><span>10번 논문</span></li>
+        <li class="empty rv"><span>11번 소설</span></li>
+        <li class="empty rv"><span>마지막 과제의 대표작</span></li>
+      </ul>
+    </section>
+
+    <section class="closing rv" aria-label="마무리 문장">
+      <p class="big"><span class="w"><span style="--i:0">시간이</span></span> <span class="w"><span style="--i:1">지나면</span></span> <span class="w"><span style="--i:2">방법을</span></span> <span class="w"><span style="--i:3">찾고</span></span> <span class="w"><span style="--i:4">발전할</span></span> <span class="w"><span style="--i:5">전원입니다.</span></span></p>
+      <a class="top-link" href="#top">맨 위로</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><p>로그인 없이 열리는 주소만 넣었습니다.</p></div>
+</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const items = [...document.querySelectorAll('.rv')];
+  if (!('IntersectionObserver' in window)) { items.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  items.forEach((e) => io.observe(e));
+})();
+</script>
+</body>
+</html>
