@@ -1,0 +1,35 @@
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5f6b76;--line:#e3e0d8;--card:#fff;--accent:#2f5d62;--b1:#e7f0ec;--b2:#eee9f6;--b3:#f6ede1}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--fg:#e8eaed;--muted:#9aa5ae;--line:#2b3136;--card:#1b1f23;--accent:#8cc3bd;--b1:#1f3330;--b2:#2a2536;--b3:#3a2f22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+.hero{border-bottom:1px solid var(--line);padding:56px 0 32px}
+.eyebrow{margin:0;color:var(--muted);font-size:14px;letter-spacing:.08em}
+h1{font-size:40px;line-height:1.2;margin:8px 0 12px}
+.lead{font-size:20px;margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--card);font-size:15px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:15px}
+.story p{margin:0 0 18px}
+.date{font-weight:700;color:var(--accent)}
+.badge{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.b-자기조절력{background:var(--b1)}.b-대인관계력{background:var(--b2)}.b-자기동기력{background:var(--b3)}
+.abilities,.works{display:grid;gap:14px}
+.ability,.work,.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ability ul{margin:0;padding-left:18px}
+.src{display:block;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.stat .label{color:var(--muted);font-size:14px}
+.stat .value{font-size:24px;font-weight:700;margin:2px 0}
+.stat .detail{font-size:14px}
+.stat.link{border-color:var(--accent)}
+.work.planned{border-style:dashed}
+.docs{padding-left:18px}
+footer{padding:24px 16px 48px}
+body.doc main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
