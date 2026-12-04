@@ -181,6 +181,7 @@ svg rect{transition:opacity .2s}
 /* 대표작 */
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .work:has(.work-img),.work.planned{grid-column:1/-1}
+.work:has(.work-img)+.work:last-child{grid-column:1/-1}
 .work:not(:has(.work-img)) .work-b{display:flex;flex-direction:column;height:100%;padding:26px}
 .work:not(:has(.work-img)) .work-b>p:last-child{margin-top:auto;padding-top:6px}
 .meta{margin:0 0 10px!important;font:600 12.5px/1.6 var(--mono);letter-spacing:.03em;color:var(--accent)!important}
