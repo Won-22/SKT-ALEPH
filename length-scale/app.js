@@ -18,8 +18,8 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(records)); canStore = true; } catch (e) { canStore = false; } }
 
-  var EX_A = '리스트는 만든 뒤에도 값을 바꿀 수 있고, 튜플은 바꿀 수 없습니다. 값이 바뀌면 안 되는 묶음에는 튜플을, 넣고 빼는 일이 잦으면 리스트를 쓰면 됩니다.';
-  var EX_B = '좋은 질문입니다! 파이썬의 리스트와 튜플은 둘 다 여러 값을 순서대로 담는 자료형이지만 몇 가지 중요한 차이가 있습니다.\n\n1. 변경 가능 여부\n리스트는 만든 뒤에도 값을 추가하거나 지우거나 바꿀 수 있습니다. 튜플은 한 번 만들면 내용을 바꿀 수 없습니다.\n\n2. 문법\n리스트는 대괄호 [1, 2, 3], 튜플은 소괄호 (1, 2, 3)로 씁니다.\n\n3. 쓰임새\n값이 바뀌면 안 되는 좌표나 설정 값 같은 묶음에는 튜플이 어울리고, 항목을 넣고 빼는 일이 잦으면 리스트가 어울립니다. 튜플은 딕셔너리의 키로도 쓸 수 있습니다.\n\n4. 성능\n튜플이 조금 더 가볍고 빠르지만 대부분의 경우 체감하기 어렵습니다.\n\n정리하면, 바꿀 일이 있으면 리스트, 바꾸면 안 되면 튜플을 쓰시면 됩니다. 더 궁금한 점이 있으면 언제든지 물어보세요!';
+  var EX_A = '한국 전체로 보면 갤럭시를 쓰는 사람이 더 많습니다. 다만 20대에서는 아이폰을 쓰는 사람이 더 많다고 알려져 있어, 나이대에 따라 답이 서로 달라집니다.';
+  var EX_B = '좋은 질문입니다! 한국에서 어떤 스마트폰을 더 선호하는지는 누구에게 묻느냐에 따라 달라지지만, 전체적인 흐름은 다음과 같이 정리할 수 있습니다.\n\n1. 전체 사용자\n한국 전체로 보면 갤럭시를 쓰는 사람이 아이폰을 쓰는 사람보다 많은 것으로 알려져 있습니다. 삼성이 국내 기업이고 가격대가 다양하며 서비스 센터를 가까이에서 찾기 쉽다는 점이 이유로 꼽힙니다.\n\n2. 나이대\n20대에서는 아이폰을 쓰는 사람이 더 많다고 알려져 있습니다. 반대로 40대 이상에서는 갤럭시를 쓰는 사람이 훨씬 더 많습니다.\n\n3. 고르는 이유\n갤럭시는 통화 녹음과 간편 결제를, 아이폰은 디자인과 사진을 이유로 드는 경우가 많습니다.\n\n정리하면 전체로는 갤럭시가 많고, 20대 젊은 층에서는 아이폰이 많습니다. 더 궁금한 점이 있으면 언제든지 물어보세요!';
 
   var MSG = {
     'empty-a': '답변 A가 비어 있습니다. B와 견줄 답변을 넣어 주세요.',
@@ -135,7 +135,7 @@
   ta.addEventListener('input', onInput); tb.addEventListener('input', onInput);
 
   function fill(a, b, q) { $('tq').value = q || ''; ta.value = a; tb.value = b; recorded = false; $('to-rec').hidden = true; renderResult(); }
-  $('ex').addEventListener('click', function () { fill(EX_A, EX_B, '파이썬에서 리스트와 튜플은 뭐가 달라?'); });
+  $('ex').addEventListener('click', function () { fill(EX_A, EX_B, '한국인이 선호하는 스마트폰은 갤럭시가 많아? 아이폰이 많아?'); });
   $('clear').addEventListener('click', function () { fill('', ''); ta.focus(); });
 
   verdict.addEventListener('click', function (e) {
