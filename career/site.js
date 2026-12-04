@@ -3,7 +3,6 @@
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
 
   /* 알림 한 줄 */
@@ -24,50 +23,20 @@
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
     $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(dark)));
   };
-  const flipTheme = (ev) => {
-    const next = !isDark();
-    if (!document.startViewTransition || calm) { setTheme(next); return; }
-    const r = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget.getBoundingClientRect() : null;
-    root.style.setProperty('--tx', (r ? r.left + r.width / 2 : innerWidth / 2) + 'px');
-    root.style.setProperty('--ty', (r ? r.top + r.height / 2 : 0) + 'px');
-    root.classList.add('theme-vt');
-    document.startViewTransition(() => setTheme(next)).finished.catch(() => {}).then(() => root.classList.remove('theme-vt'));
-  };
+  const flipTheme = () => setTheme(!isDark());
   $$('[data-theme-toggle]').forEach((b) => {
     b.hidden = false;
     b.setAttribute('aria-pressed', String(isDark()));
     b.addEventListener('click', flipTheme);
   });
 
-  /* 페이지 사이 전환이 중간에 끊겨도 오류로 남기지 않는다 */
-  addEventListener('pagereveal', (ev) => { if (ev.viewTransition) ev.viewTransition.finished.catch(() => {}); });
-
-  /* 화면에 들어오면 나타나기, 숫자 세기 */
-  const countUp = (el) => {
-    if (calm || el.dataset.done) return;
-    el.dataset.done = '1';
-    const spans = $$('.n', el);
-    const t0 = performance.now();
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / 1100);
-      const eased = 1 - Math.pow(1 - k, 3);
-      spans.forEach((s) => { s.textContent = Math.round(Number(s.dataset.n) * eased); });
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  $$('.stat .value, .pipe b').forEach((el) => {
-    const text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.innerHTML = text.replace(/\d+/g, (n) => `<span class="n" data-n="${n}">${n}</span>`);
-  });
+  /* 화면에 들어오면 나타나기 */
   $$('.abilities, .stats, .docs, .pipe, .works').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i % 4)));
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
       en.target.classList.add('in');
-      $$('.value, b', en.target).forEach(countUp);
       io.unobserve(en.target);
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach((el) => io.observe(el));
@@ -99,17 +68,6 @@
   $$('.top .links a:not([href^="#"])').forEach((a) => {
     if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page');
   });
-
-  /* 카드 위에서 마우스를 따라오는 빛 */
-  if (matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', (ev) => {
-      const card = ev.target.closest && ev.target.closest('.card');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-    }, { passive: true });
-  }
 
   /* 주소 복사 */
   $$('[data-copy]').forEach((b) => {
