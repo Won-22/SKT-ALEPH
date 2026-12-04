@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>길이 저울 — 두 AI 답변의 길이 차이가 판정을 얼마나 기울이는지 보기</title>
+<meta name="description" content="두 AI 답변을 비교해 고르는 사람이 판정을 내릴 때, 두 답변의 길이 비율을 재서 논문의 구간별 결과로 길이만으로 기울 수 있는 정도를 알려 줍니다.">
+<script>try{var t=localStorage.getItem('length-scale-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#step1">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <p class="brand">길이 저울</p>
+      <button type="button" id="theme" class="ghost" aria-label="밝은 화면과 어두운 화면 바꾸기">화면 밝기</button>
+    </div>
+    <p class="label">바탕이 된 논문</p>
+    <p class="paper" id="paper-title">사람은 긴 AI 답변에 표를 주는가: 공개 Chatbot Arena 투표 39,507건으로 본 답변 길이와 승패의 관계</p>
+    <h1>이 앱은 <em>두 AI 답변을 비교해 하나를 고르는 사람</em>이 판정을 내릴 때, 두 답변의 길이 비율을 재서 <em>길이만으로 판정이 기울 수 있는 정도</em>를 논문 수치로 알려 줍니다.</h1>
+    <ol class="steps" aria-label="이 앱에서 하는 일 세 가지">
+      <li><a href="#step1"><b>1</b> 두 답변을 붙여 넣어 길이 비율을 잰다</a></li>
+      <li><a href="#step2"><b>2</b> 내 판정을 기록한다</a></li>
+      <li><a href="#step3"><b>3</b> 내 기록을 논문 결과와 견준다</a></li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="step1" class="card" aria-labelledby="h1">
+    <h2 id="h1"><span class="num">1</span> 두 답변을 붙여 넣으세요</h2>
+    <p class="help">같은 질문에 대한 답변 두 개를 넣으면 바로 계산합니다. 넣은 글은 이 브라우저 밖으로 나가지 않고, 저장도 하지 않습니다.</p>
+    <div class="acts">
+      <button type="button" id="ex" class="btn">예시 답변 넣기</button>
+      <button type="button" id="clear" class="ghost">두 칸 비우기</button>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="ta">답변 A <span id="ca" class="count">0자</span></label>
+        <textarea id="ta" rows="8" placeholder="첫 번째 답변을 여기에 붙여 넣으세요" spellcheck="false"></textarea>
+      </div>
+      <div class="field">
+        <label for="tb">답변 B <span id="cb" class="count">0자</span></label>
+        <textarea id="tb" rows="8" placeholder="두 번째 답변을 여기에 붙여 넣으세요" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div id="result" class="result" role="status" aria-live="polite">
+      <p class="hint">두 칸에 답변을 넣으면 여기에 결과가 나옵니다. 처음이라면 위의 <b>예시 답변 넣기</b>를 눌러 보세요.</p>
+    </div>
+  </section>
+
+  <section id="step2" class="card" aria-labelledby="h2">
+    <h2 id="h2"><span class="num">2</span> 내 판정을 기록하세요</h2>
+    <p class="help">두 답변을 읽고 더 나은 쪽을 고르세요. 답변 내용은 저장하지 않고 글자 수와 판정만 이 브라우저에 남깁니다.</p>
+    <fieldset id="verdict" disabled>
+      <legend class="sr">내 판정</legend>
+      <div class="acts">
+        <button type="button" class="btn pick" data-v="A">A가 더 낫다</button>
+        <button type="button" class="btn pick" data-v="B">B가 더 낫다</button>
+        <button type="button" class="btn pick alt" data-v="tie">무승부</button>
+      </div>
+      <div class="field memo">
+        <label for="memo">메모 (선택, 100자까지) <span class="count">이름·연락처는 쓰지 마세요</span></label>
+        <input id="memo" type="text" maxlength="100" autocomplete="off" placeholder="예: 요약 과제 3번">
+      </div>
+    </fieldset>
+    <p id="vmsg" class="msg" role="status" aria-live="polite">1번에서 길이가 서로 다른 두 답변을 넣으면 판정 단추가 켜집니다.</p>
+  </section>
+
+  <section id="step3" class="card" aria-labelledby="h3">
+    <h2 id="h3"><span class="num">3</span> 내 기록을 논문 결과와 견주세요</h2>
+    <p class="help">논문과 같은 방법으로 셉니다. 무승부를 뺀 기록에서 긴 쪽을 고른 비율을 구하고, 95% 신뢰구간(Wilson)의 아래쪽 끝이 50%를 넘는지 봅니다.</p>
+    <div id="summary" class="summary" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" id="sample" class="btn alt">예시 기록 12건 넣어 보기</button>
+      <button type="button" id="csv" class="btn">기록 내려받기 (CSV)</button>
+      <button type="button" id="wipe" class="ghost">기록 모두 지우기</button>
+    </div>
+    <p id="smsg" class="msg" role="status" aria-live="polite"></p>
+    <div class="tw"><table id="recs">
+      <caption class="sr">내 판정 기록</caption>
+      <thead><tr><th>번호</th><th>A 글자 수</th><th>B 글자 수</th><th>길이 비율</th><th>논문 구간</th><th>내 판정</th><th>긴 쪽을 골랐나</th><th>메모</th><th><span class="sr">지우기</span></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="card plain" aria-labelledby="h4">
+    <h2 id="h4">이 수치를 읽을 때 알아 둘 점</h2>
+    <ul class="notes">
+      <li><b>쓴 자료</b> 공개 데이터 lmarena-ai/arena-human-preference-55k (Apache-2.0). 대결 57,477건에서 빈 답변 161건, 무승부 17,711건, 글자 수가 같은 98건을 빼고 39,507건을 분석했습니다. 이 앱에는 집계 수치만 들어 있고 개인정보는 없습니다.</li>
+      <li><b>길이 재는 규칙</b> 공백과 기호를 포함한 글자 수. 길이 비율은 긴 쪽 ÷ 짧은 쪽입니다.</li>
+      <li><b>전체 결과</b> 긴 답변이 39,507건 가운데 24,351건(61.6%, 95% 신뢰구간 61.2~62.1%)에서 이겼습니다.</li>
+      <li><b>한계</b> 관찰 자료라서 “길어서 이겼다”는 원인을 말하지 못합니다. 긴 답변이 실제로 더 충실했을 수도 있습니다. 무승부를 넣어 세면 긴 쪽 승리는 42.8%입니다. 이 앱의 수치는 판정을 대신하지 않고, 한 번 더 읽어 볼 이유만 알려 줍니다.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>10번 과제 논문의 결과로 만든 앱 · 전원 · <a href="https://won-22.github.io/SKT-ALEPH/career/">포트폴리오로 돌아가기</a></p>
+</footer>
+<noscript><p class="wrap msg bad">이 앱은 자바스크립트를 켜야 동작합니다.</p></noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
