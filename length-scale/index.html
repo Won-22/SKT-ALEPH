@@ -6,7 +6,7 @@
 <title>길이 저울 — 긴 답변이라서 고른 건 아닐까요?</title>
 <meta name="description" content="AI 답변 두 개 중 하나를 고르는 사람이 길이에 끌려 고르지 않도록, 두 답변의 길이 차이가 판정을 얼마나 기울이는지 보여 줍니다.">
 <script>try{var t=localStorage.getItem('length-scale-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#tool">도구로 건너뛰기</a>
@@ -41,12 +41,17 @@
 
   <section id="p-compare" class="card" role="tabpanel" aria-labelledby="tab-compare">
     <div class="row-h">
-      <h2><span class="num">1</span> 같은 질문에 대한 답변 두 개를 넣으세요</h2>
+      <h2><span class="num">1</span> 질문 하나와, 그 질문에 대한 답변 두 개를 넣으세요</h2>
       <div class="acts">
         <button type="button" id="ex" class="btn">예시로 해 보기</button>
         <button type="button" id="clear" class="ghost">지우기</button>
       </div>
     </div>
+    <div class="ask">
+      <label for="tq"><span class="who q">Q</span> 질문 <span class="count">AI에게 물어본 것 · 길이 계산에는 들어가지 않습니다</span></label>
+      <input id="tq" type="text" maxlength="300" autocomplete="off" placeholder="예: 파이썬에서 리스트와 튜플은 뭐가 달라?">
+    </div>
+    <p class="arrow" aria-hidden="true">이 질문에 두 AI가 이렇게 답했습니다 ↓</p>
     <div class="pair">
       <div class="field">
         <label for="ta"><span class="who a">A</span> 답변 A <span id="ca" class="count">0자</span></label>
@@ -156,7 +161,7 @@
   <p>10번 과제 논문의 결과로 만든 앱 · 전원 · <a href="https://won-22.github.io/SKT-ALEPH/career/">포트폴리오로 돌아가기</a></p>
 </footer>
 <noscript><p class="wrap msg warn">이 앱은 자바스크립트를 켜야 동작합니다.</p></noscript>
-<script src="core.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="core.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

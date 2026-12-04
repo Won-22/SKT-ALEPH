@@ -134,8 +134,8 @@
   function onInput() { recorded = false; $('to-rec').hidden = true; clearTimeout(timer); timer = setTimeout(renderResult, 120); }
   ta.addEventListener('input', onInput); tb.addEventListener('input', onInput);
 
-  function fill(a, b) { ta.value = a; tb.value = b; recorded = false; $('to-rec').hidden = true; renderResult(); }
-  $('ex').addEventListener('click', function () { fill(EX_A, EX_B); });
+  function fill(a, b, q) { $('tq').value = q || ''; ta.value = a; tb.value = b; recorded = false; $('to-rec').hidden = true; renderResult(); }
+  $('ex').addEventListener('click', function () { fill(EX_A, EX_B, '파이썬에서 리스트와 튜플은 뭐가 달라?'); });
   $('clear').addEventListener('click', function () { fill('', ''); ta.focus(); });
 
   verdict.addEventListener('click', function (e) {
